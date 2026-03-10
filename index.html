@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B2B Commerce Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .nav-link.active { border-bottom: 2px solid #7c3aed; color: #7c3aed; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans">
+
+    <!-- Login Section -->
+    <section id="login-section" class="hidden min-h-screen flex items-center justify-center p-4">
+        <div class="max-w-4xl w-full grid grid-cols-1 md:grid-cols-2 bg-white rounded-2xl shadow-xl overflow-hidden">
+            <div class="bg-purple-100 p-12 flex flex-col items-center justify-center text-center">
+                <div class="w-48 h-48 bg-purple-200 rounded-full mb-8 flex items-center justify-center">
+                    <i data-lucide="building-2" class="w-24 h-24 text-purple-400"></i>
+                </div>
+                <h1 class="text-3xl font-bold text-purple-900 mb-4">Welcome to Your B2B Commerce Platform</h1>
+                <p class="text-purple-700">Streamline your wholesale operations with integrated inventory, orders, and checkout.</p>
+            </div>
+            <div class="p-12">
+                <div class="flex justify-between items-center mb-8">
+                    <div class="bg-purple-600 text-white px-3 py-1 rounded text-sm font-bold">B2B Commerce</div>
+                    <a href="#" class="text-sm text-gray-500">Need help?</a>
+                </div>
+                <h2 class="text-2xl font-bold mb-2">Sign in</h2>
+                <p class="text-gray-500 mb-8">to your B2B Business Account</p>
+                <form id="login-form" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Email address</label>
+                        <input type="email" placeholder="your@email.com" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent outline-none transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                        <div class="relative">
+                            <input type="password" placeholder="Enter your password" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent outline-none transition-all">
+                            <i data-lucide="eye" class="absolute right-3 top-2.5 w-5 h-5 text-gray-400 cursor-pointer"></i>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <a href="#" class="text-sm text-purple-600 hover:underline">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="w-full bg-purple-600 text-white py-2 rounded-lg font-semibold hover:bg-purple-700 transition-colors">Sign in</button>
+                    <div class="relative flex items-center justify-center">
+                        <hr class="w-full border-gray-300">
+                        <span class="absolute bg-white px-4 text-sm text-gray-500">or</span>
+                    </div>
+                    <button type="button" class="w-full border border-gray-300 py-2 rounded-lg font-semibold hover:bg-gray-50 transition-colors">Sign in with SSO</button>
+                    <p class="text-center text-sm text-gray-500">Don't have an account? <a href="#" class="text-purple-600 font-semibold hover:underline">Contact Sales</a></p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- App Shell (Header + Content) -->
+    <div id="app-shell" class="hidden min-h-screen flex flex-col">
+        <header class="bg-white border-b border-gray-200 sticky top-0 z-10">
+            <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+                <div class="bg-purple-600 text-white px-3 py-1 rounded text-sm font-bold cursor-pointer" onclick="navigateTo('catalog')">B2B Commerce</div>
+                <nav class="flex space-x-8">
+                    <a href="#" onclick="navigateTo('catalog')" class="nav-link text-sm font-medium text-gray-600 hover:text-purple-600 py-5 transition-colors" id="nav-catalog">Products</a>
+                    <a href="#" onclick="navigateTo('inventory')" class="nav-link text-sm font-medium text-gray-600 hover:text-purple-600 py-5 transition-colors" id="nav-inventory">Stock</a>
+                    <a href="#" onclick="navigateTo('orders')" class="nav-link text-sm font-medium text-gray-600 hover:text-purple-600 py-5 transition-colors" id="nav-orders">Orders</a>
+                    <a href="#" onclick="navigateTo('cart')" class="nav-link text-sm font-medium text-gray-600 hover:text-purple-600 py-5 transition-colors flex items-center" id="nav-cart">
+                        <i data-lucide="shopping-cart" class="w-4 h-4 mr-2"></i>Cart (0)
+                    </a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="flex-grow max-w-7xl mx-auto px-4 py-8 w-full">
+            
+            <!-- Product Catalog Section -->
+            <section id="catalog-section" class="hidden">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold mb-2">Product Catalog</h1>
+                    <p class="text-gray-500">Browse and order from our wholesale collection</p>
+                </div>
+                <div class="flex gap-4 mb-8">
+                    <div class="relative flex-grow">
+                        <i data-lucide="search" class="absolute left-3 top-2.5 w-5 h-5 text-gray-400"></i>
+                        <input type="text" placeholder="Search products..." class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 focus:border-transparent outline-none transition-all">
+                    </div>
+                    <button class="flex items-center px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50">
+                        <i data-lucide="filter" class="w-5 h-5 mr-2"></i> Filters
+                    </button>
+                </div>
+                <div id="product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Products will be injected by JS -->
+                </div>
+            </section>
+
+            <!-- Inventory Section -->
+            <section id="inventory-section" class="hidden">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold mb-2">Inventory Management</h1>
+                    <p class="text-gray-500">Monitor and manage stock levels across all products</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium text-gray-500">Total Products</span>
+                            <div class="p-2 bg-purple-100 rounded-lg text-purple-600"><i data-lucide="package" class="w-5 h-5"></i></div>
+                        </div>
+                        <div class="text-2xl font-bold">248</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium text-gray-500">In Stock</span>
+                            <div class="p-2 bg-green-100 rounded-lg text-green-600"><i data-lucide="check-circle" class="w-5 h-5"></i></div>
+                        </div>
+                        <div class="text-2xl font-bold">224</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium text-gray-500">Low Stock</span>
+                            <div class="p-2 bg-orange-100 rounded-lg text-orange-600"><i data-lucide="alert-triangle" class="w-5 h-5"></i></div>
+                        </div>
+                        <div class="text-2xl font-bold">18</div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-sm font-medium text-gray-500">Out of Stock</span>
+                            <div class="p-2 bg-red-100 rounded-lg text-red-600"><i data-lucide="x-circle" class="w-5 h-5"></i></div>
+                        </div>
+                        <div class="text-2xl font-bold">6</div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+                    <table class="w-full text-left">
+                        <thead class="bg-gray-50 border-b border-gray-200">
+                            <tr>
+                                <th class="px-6 py-4 text-sm font-semibold text-gray-600">Product</th>
+                                <th class="px-6 py-4 text-sm font-semibold text-gray-600">SKU</th>
+                                <th class="px-6 py-4 text-sm font-semibold text-gray-600">Category</th>
+                                <th class="px-6 py-4 text-sm font-semibold text-gray-600">Price</th>
+                                <th class="px-6 py-4 text-sm font-semibold text-gray-600">Stock</th>
+                                <th class="px-6 py-4 text-sm font-semibold text-gray-600">Available</th>
+                                <th class="px-6 py-4 text-sm font-semibold text-gray-600">Status</th>
+                                <th class="px-6 py-4 text-sm font-semibold text-gray-600 text-right">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-table-body">
+                            <!-- Inventory rows injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Order Management Section -->
+            <section id="orders-section" class="hidden">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold mb-2">Order Management</h1>
+                    <p class="text-gray-500">Track and manage your wholesale orders</p>
+                </div>
+                <div id="order-list" class="space-y-4">
+                    <!-- Orders injected by JS -->
+                </div>
+            </section>
+
+            <!-- Shopping Cart Section -->
+            <section id="cart-section" class="hidden">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold mb-2">Shopping Cart</h1>
+                    <p class="text-gray-500">Review your items before checkout</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 space-y-4" id="cart-items">
+                        <!-- Cart items injected by JS -->
+                    </div>
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm h-fit">
+                        <h2 class="text-xl font-bold mb-6">Order Summary</h2>
+                        <div class="space-y-4 mb-6">
+                            <div class="flex justify-between text-gray-600">
+                                <span>Subtotal (3 items)</span>
+                                <span id="cart-subtotal">$1,248.00</span>
+                            </div>
+                            <div class="flex justify-between text-gray-600">
+                                <span>Shipping</span>
+                                <span id="cart-shipping">$50.00</span>
+                            </div>
+                            <div class="flex justify-between text-gray-600">
+                                <span>Tax</span>
+                                <span id="cart-tax">$124.80</span>
+                            </div>
+                            <hr class="border-gray-200">
+                            <div class="flex justify-between text-xl font-bold">
+                                <span>Total</span>
+                                <span id="cart-total" class="text-purple-600">$1,422.80</span>
+                            </div>
+                        </div>
+                        <button onclick="navigateTo('checkout')" class="w-full bg-purple-600 text-white py-3 rounded-lg font-bold hover:bg-purple-700 transition-colors mb-4">Proceed to Checkout</button>
+                        <button onclick="navigateTo('catalog')" class="w-full border border-gray-300 py-3 rounded-lg font-semibold hover:bg-gray-50 transition-colors text-gray-600">Continue Shopping</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Checkout Section -->
+            <section id="checkout-section" class="hidden">
+                <div class="mb-8">
+                    <h1 class="text-3xl font-bold mb-2">Checkout</h1>
+                    <p class="text-gray-500">Complete your order with secure payment</p>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 space-y-8">
+                        <!-- Billing Information -->
+                        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                            <div class="flex items-center mb-6">
+                                <i data-lucide="credit-card" class="w-5 h-5 text-purple-600 mr-2"></i>
+                                <h2 class="text-lg font-bold">Billing Information</h2>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Company Name</label>
+                                    <input type="text" value="Global Office Solutions" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">VAT Number</label>
+                                    <input type="text" value="GB123456789" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 outline-none">
+                                </div>
+                                <div class="md:col-span-2">
+                                    <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Email Address</label>
+                                    <input type="email" value="billing@globaloffice.com" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Phone Number</label>
+                                    <input type="text" value="+1 (555) 123-4567" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Tax ID / RFC</label>
+                                    <input type="text" value="TAX-9988-77" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Shipping Address -->
+                        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                            <div class="flex items-center mb-6">
+                                <i data-lucide="truck" class="w-5 h-5 text-purple-600 mr-2"></i>
+                                <h2 class="text-lg font-bold">Shipping Address</h2>
+                            </div>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Street Address</label>
+                                    <input type="text" value="123 Commerce Way, Suite 400" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 outline-none">
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">City</label>
+                                        <input type="text" value="San Francisco" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">State / Province</label>
+                                        <input type="text" value="CA" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 outline-none">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Zip / Postal Code</label>
+                                        <input type="text" value="94103" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-600 outline-none">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Payment Method -->
+                        <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                            <div class="flex items-center mb-6">
+                                <i data-lucide="credit-card" class="w-5 h-5 text-purple-600 mr-2"></i>
+                                <h2 class="text-lg font-bold">Payment Method</h2>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <label class="relative flex items-center p-4 border-2 border-purple-600 bg-purple-50 rounded-lg cursor-pointer">
+                                    <input type="radio" name="payment" class="hidden" checked>
+                                    <div class="flex flex-col">
+                                        <span class="font-bold text-purple-900">Net 30 Terms</span>
+                                        <span class="text-sm text-purple-700">Pay within 30 days</span>
+                                    </div>
+                                    <i data-lucide="check-circle" class="absolute right-4 w-5 h-5 text-purple-600"></i>
+                                </label>
+                                <label class="relative flex items-center p-4 border border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+                                    <input type="radio" name="payment" class="hidden">
+                                    <div class="flex flex-col">
+                                        <span class="font-bold">Credit Card</span>
+                                        <span class="text-sm text-gray-500">All major cards supported</span>
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Summary -->
+                    <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm h-fit">
+                        <h2 class="text-xl font-bold mb-6">Order Summary</h2>
+                        <div id="checkout-summary-items" class="space-y-4 mb-6">
+                            <!-- Items from cart -->
+                        </div>
+                        <div class="space-y-4 mb-6">
+                            <div class="flex justify-between text-gray-600">
+                                <span>Subtotal</span>
+                                <span id="checkout-subtotal">$1,248.00</span>
+                            </div>
+                            <div class="flex justify-between text-gray-600">
+                                <span>Shipping</span>
+                                <span id="checkout-shipping">$50.00</span>
+                            </div>
+                            <div class="flex justify-between text-gray-600">
+                                <span>Tax</span>
+                                <span id="checkout-tax">$124.80</span>
+                            </div>
+                            <hr class="border-gray-200">
+                            <div class="flex justify-between text-xl font-bold">
+                                <span>Total</span>
+                                <span id="checkout-total" class="text-purple-600">$1,422.80</span>
+                            </div>
+                        </div>
+                        <button class="w-full bg-purple-600 text-white py-3 rounded-lg font-bold hover:bg-purple-700 transition-colors mb-4">Complete Order</button>
+                        <p class="text-xs text-center text-gray-500">By placing this order, you agree to our Terms of Service.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="bg-white border-t border-gray-200 py-8">
+            <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between text-sm text-gray-500">
+                <p>&copy; 2026 B2B Commerce Platform. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-purple-600">Terms of Service</a>
+                    <a href="#" class="hover:text-purple-600">Privacy Policy</a>
+                    <a href="#" class="hover:text-purple-600">Support</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
